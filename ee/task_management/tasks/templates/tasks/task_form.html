@@ -1,0 +1,13 @@
+{% extends "tasks/base.html" %}
+
+{% block title %}{% if object %}Edit{% else %}Create{% endif %} Task{% endblock %}
+
+{% block content %}
+    <h1>{% if object %}Edit{% else %}Create{% endif %} Task</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Save task</button>
+    </form>
+    <a href="{% url 'tasks:list' %}">Cancel</a>
+{% endblock %}
